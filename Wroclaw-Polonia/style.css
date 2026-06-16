@@ -1,0 +1,496 @@
+@font-face {
+  font-family: "InterExtraLight";
+  src: url(./assets/fonts/Inter/static/Inter_18pt-ExtraLight.ttf)
+    format(truetype);
+  font-weight: 400;
+}
+@font-face {
+  font-family: "InterBlack";
+  src: url(./assets/fonts/Inter/static/Inter_18pt-Black.ttf) format(truetype);
+  font-weight: 900;
+}
+@font-face {
+  font-family: "InterMedium";
+  src: url(./assets/fonts/Inter/static/Inter_18pt-Medium.ttf) format(truetype);
+  font-weight: 500;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* outline: 1px solid red; */
+}
+
+html {
+  font-family: "InterExtraLight";
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.5;
+}
+
+.header {
+  background-color: red;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* menu ---------------- */
+.nav {
+  font-family: "InterMedium";
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+  gap: 2rem;
+  padding: 0 2rem;
+  height: 3.75rem;
+  background-color: rgb(95, 158, 160);
+  align-items: center;
+}
+
+.nav__item {
+  height: 100%;
+  color: #f4f4f4;
+  /* background-color: burlywood; */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav_item_tiempo {
+  background-color: rgb(160, 124, 95);
+  color: #ffffff;
+  padding: 4px 8px;
+  margin-left: auto;
+  height: 70%;
+  border-radius: 1rem;
+}
+
+/* MAIN ---------------- */
+.main {
+  margin-top: -60px;
+}
+
+.seccion {
+  min-height: 300px;
+  /* background-color: aqua; */
+  padding: 2rem 2rem 3rem;
+}
+
+/* seccion inicio ---------------- */
+.seccion_inicio {
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  margin-top: 0;
+  margin-bottom: 0;
+  min-height: 100vh;
+  background-color: transparent;
+  background-image: url("./assets/img/visita_primera.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.seccion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.seccion_inicio__titulo {
+  font-size: 10rem;
+  font-family: "InterBlack";
+  line-height: 1;
+  color: #ffffff;
+  z-index: 3;
+}
+@media (max-width: 868px) {
+  .seccion_inicio__titulo {
+    font-size: 7rem;
+  }
+}
+@media (max-width: 600px) {
+  .seccion_inicio__titulo {
+    font-size: 4rem;
+  }
+}
+
+.seccion__titulo {
+  font-size: 2rem;
+  font-family: "InterBlack";
+  letter-spacing: 0.2rem;
+  color: #292929;
+  /* background-color: brown; */
+}
+
+#seccion_historia {
+  /* background-color: rgb(95, 160, 100); */
+}
+#seccion_visita {
+  background-color: rgb(95, 112, 160);
+}
+#seccion_gnomos {
+  background-color: rgb(160, 193, 255);
+}
+#seccion_ruta {
+  background-color: rgb(160, 95, 157);
+}
+#seccion_navidad {
+  background-color: #9c2727;
+}
+
+.seccion__contenido-grid {
+  padding: 0 50px;
+  display: grid;
+  /* grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 300px; */
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 10px;
+}
+
+.seccion__contenido-grid_item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.seccion__contenido-grid_item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.seccion__contenido-grid_item p {
+  width: 100%;
+  background-color: rgb(95, 158, 160);
+  padding: 5px 0 3px 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  transition: ease 0.4s;
+}
+
+.seccion__contenido-grid_item:hover p {
+  opacity: 1;
+  transition: ease 0.4s;
+}
+
+#temperaturaChart {
+  width: 70%;
+  margin: auto;
+  margin-top: 50px;
+}
+
+/* ===================== HAMBURGUESA ===================== */
+/* ===================== HAMBURGUESA ===================== */
+
+.nav-toggle {
+  display: none;
+}
+
+.hamburguesa {
+  display: none;
+  width: 38px;
+  height: 30px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburguesa span {
+  width: 100%;
+  height: 4px;
+  background: white;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+/* ===================== MÓVIL ===================== */
+
+@media (max-width: 768px) {
+  .header {
+    background: rgb(95, 158, 160);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .hamburguesa {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+
+    flex-direction: column;
+    align-items: center;
+
+    background: #171717;
+
+    max-height: 0;
+    overflow: hidden;
+
+    transition: max-height 0.35s ease;
+    padding: 0;
+    gap: 0;
+  }
+
+  .nav__item {
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #333;
+  }
+
+  .nav-toggle:checked ~ .nav {
+    max-height: 100vh;
+  }
+
+  .nav-toggle:checked + .hamburguesa span:nth-child(1) {
+    transform: translateY(13px) rotate(45deg);
+  }
+
+  .nav-toggle:checked + .hamburguesa span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked + .hamburguesa span:nth-child(3) {
+    transform: translateY(-13px) rotate(-45deg);
+  }
+}
+@media (max-width: 768px) {
+  .nav {
+    z-index: 9999;
+  }
+
+  .seccion_inicio {
+    z-index: 1;
+  }
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+.navbar {
+  height: 60px;
+  background-color: rgb(95, 158, 160);
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding: 0 20px;
+}
+
+/* ================= MENÚ NORMAL ================= */
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-family: "InterMedium";
+}
+
+/* ================= HAMBURGUESA ================= */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.hamburger span {
+  width: 30px;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* ================= MÓVIL ================= */
+
+@media screen and (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgb(95, 158, 160);
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2rem;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    color: white;
+    font-size: 1.4rem;
+  }
+
+  /* animación X */
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+.seccion__subtitulo {
+  font-family: "InterMedium";
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+/* ===================================== */
+/* TABLETS */
+/* ===================================== */
+
+@media screen and (max-width: 1024px) {
+  .seccion__contenido-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding: 0 20px;
+  }
+
+  .seccion_inicio__titulo {
+    font-size: 6rem;
+  }
+}
+
+/* ===================================== */
+/* MÓVILES */
+/* ===================================== */
+
+@media screen and (max-width: 768px) {
+  .main {
+    margin-top: 0;
+  }
+
+  .seccion {
+    padding: 1.5rem 1rem;
+  }
+
+  .seccion__titulo {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .seccion__subtitulo {
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .seccion_inicio {
+    min-height: 70vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .seccion_inicio__titulo {
+    font-size: 4rem;
+    padding: 0 10px;
+  }
+
+  .seccion__contenido-grid {
+    grid-template-columns: 1fr;
+    padding: 0;
+    gap: 15px;
+  }
+
+  .seccion__contenido-grid_item {
+    aspect-ratio: auto;
+  }
+
+  .seccion__contenido-grid_item img {
+    height: auto;
+  }
+
+  /* Mostrar siempre los textos en móvil */
+  .seccion__contenido-grid_item p {
+    position: static;
+    opacity: 1;
+    background-color: rgba(95, 158, 160, 0.95);
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  #seccion_guia img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ===================================== */
+/* MÓVILES PEQUEÑOS */
+/* ===================================== */
+
+@media screen and (max-width: 480px) {
+  .seccion_inicio__titulo {
+    font-size: 3rem;
+  }
+
+  .navbar {
+    padding: 0 15px;
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+  }
+
+  .seccion__titulo {
+    font-size: 1.5rem;
+  }
+
+  .seccion__subtitulo {
+    font-size: 0.95rem;
+  }
+}
